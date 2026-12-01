@@ -1,0 +1,52 @@
+{#
+  Reports (1.15.0): the people table (the office) or the day-by-day table (a
+  person), as a FRAGMENT: drawn with the page and again by every live search,
+  sort and page (DeskReservations::reports_table()). The headers, pager and
+  count come from estuaries\ListView and print |raw; everything else is
+  autoescaped. A missing number (the Guests line has no off-site days or guest
+  bookings of its own) is a dash.
+#}
+<div class="es_list_head">{{ list.count|raw }}</div>
+{% if rows %}
+    <div class="es_dr_rep_tablewrap">
+        <table class="table es_list_table es_dr_rep_list">
+            <thead>
+                <tr>
+                    {% if kind == 'people' %}
+                        {{ list.th.name|raw }}{{ list.th.days_in|raw }}{{ list.th.offsite|raw }}{{ list.th.guests_booked|raw }}
+                    {% else %}
+                        {{ list.th.date|raw }}{{ list.th.desk|raw }}{{ list.th.place|raw }}{{ list.th.hours|raw }}
+                    {% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in rows %}
+                    <tr>
+                        {% if kind == 'people' %}
+                            <td>{% if r.href %}<a href="{{ r.href }}">{{ r.name }}</a>{% else %}{{ r.name }}{% endif %}</td>
+                            <td class="es_dr_num">{{ r.days_in }}</td>
+                            <td class="es_dr_num">{{ r.offsite is null ? '—' : r.offsite }}</td>
+                            <td class="es_dr_num">{{ r.guests_booked is null ? '—' : r.guests_booked }}</td>
+                        {% else %}
+                            <td>{{ r.label }}</td>
+                            <td>{{ r.desk ?: '—' }}</td>
+                            <td>{{ r.place ?: '—' }}</td>
+                            <td>{{ r.hours ?: '—' }}</td>
+                        {% endif %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {{ list.pager|raw }}
+{% else %}
+    <p class="es_dr_rep_empty">
+        {% if searched %}
+            Nothing matched that. Every word has to match somewhere; try fewer.
+        {% elseif kind == 'people' %}
+            Nobody was in or off-site in this range.
+        {% else %}
+            No days in or off-site in this range.
+        {% endif %}
+    </p>
+{% endif %}

@@ -1,0 +1,16 @@
+{# Guide partial: where things are. First in every guide.
+   Rendered by DeskReservations::guide_html() and mailed inside the theme's
+   email wrapper, so styling is inline and deliberately minimal.
+   page_url is the booking page; base_url is the same with the module marker,
+   which the admin screens hang off. #}
+<h3 style="margin:24px 0 8px; font-size:16px;">Finding your way</h3>
+<p style="margin:0 0 12px;">
+    Desk Reservations is for booking a desk in the office for a day, and for
+    seeing who else will be in. Everything happens on one page,
+    <a href="{{ page_url|e('html_attr') }}">{{ page_url|e }}</a>, which is also
+    in the menu under <strong>Apps</strong> as <em>Desk Reservation System</em>.
+</p>
+<p style="margin:0 0 12px;">
+    Your dashboard has a <strong>Desk Reservations</strong> panel listing your next
+    few bookings, with a <em>Book a desk</em> button that opens the page.
+</p>

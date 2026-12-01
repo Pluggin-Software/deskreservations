@@ -1,0 +1,85 @@
+{# Guide partial: managing the desks and holidays. Goes to
+   [Desk Reservations] Admin. See DeskReservations::guide_html(). #}
+<h3 style="margin:24px 0 8px; font-size:16px;">Managing the desks</h3>
+
+<p style="margin:0 0 12px;">
+    A <em>Rooms Admin</em> button at the top right of the booking page (also in
+    the menu, under <em>Desk Reservation System</em>) opens the desk list at
+    <a href="{{ base_url|e('html_attr') }}/rooms">{{ base_url|e }}/rooms</a>,
+    with an <em>Add Desk</em> button. This is where the desks everyone else books
+    are described.
+</p>
+
+<p style="margin:0 0 12px;">
+    A <em>Reports</em> button beside <em>Rooms Admin</em> shows how full the
+    office is and how often each person is in or off-site, with a PDF and a CSV
+    to download.
+</p>
+
+<p style="margin:0 0 8px;">Each desk carries:</p>
+<ul style="margin:0 0 12px; padding-left:20px;">
+    <li style="margin-bottom:6px;"><strong>Room number and desk number</strong>: together they make the desk's name in the table, so 103 and b appear as 103-b</li>
+    <li style="margin-bottom:6px;"><strong>Standing desk, monitors, desktop computer</strong>: these draw the icons people choose by, so a desk described wrongly is a desk somebody books by mistake</li>
+    <li style="margin-bottom:6px;"><strong>Comments</strong>: shown as a note under the table, with <em>See note below</em> on the desk, for anything a person should know before taking it</li>
+    <li style="margin-bottom:6px;"><strong>Desk owner</strong>: leave it empty for a desk anyone can book. Naming somebody makes it theirs: their name appears on it, nobody else can book it, and each day shows whether they are in</li>
+</ul>
+
+<p style="margin:0 0 12px;">
+    Assigning an owner has a second effect worth knowing: that person can then
+    only book their own desk, and every other desk shows <em>Not available</em>
+    to them. Giving somebody a desk takes away their run of the others.
+</p>
+
+<p style="margin:0 0 12px; color:#555;">
+    The desks that make up the current office cannot be deleted, only edited;
+    the bin is there for ones added later. A desk added here appears in the
+    table straight away, and waits beside the plan until you place it; a desk
+    removed here is no longer drawn on the plan.
+</p>
+
+<p style="margin:0 0 12px;">
+    <strong>Your floor plan.</strong> Press Arrange plan under the plan to add a picture of your office, drag each desk onto it and save. Positions are kept as a share of the picture, so the plan fits any screen.
+</p>
+
+<h3 style="margin:24px 0 8px; font-size:16px;">Holidays</h3>
+
+<p style="margin:0 0 12px;">
+    A <em>Holidays Admin</em> button sits beside <em>Rooms Admin</em> and opens
+    the holiday list at
+    <a href="{{ base_url|e('html_attr') }}/holidays">{{ base_url|e }}/holidays</a>.
+    A date in this list is taken out of the bookable week: that day's column
+    says <em>Office closed</em> and nobody can book anything on it.
+</p>
+
+<p style="margin:0 0 12px;">
+    A holiday is just a date, so there is one field and no name attached to it.
+    Add the office closures for the year ahead and they take care of themselves
+    as the weeks roll past.
+</p>
+
+<p style="margin:0 0 12px;">
+    <strong>Add the standard holidays</strong> at the top of that screen lists
+    the nine that fall on a date a rule can work out: New Year's Day, Martin
+    Luther King Day, Memorial Day, Juneteenth, Independence Day, Labor Day,
+    Thanksgiving and the day after it, and Christmas Day &mdash; each with its
+    own checkbox, ticked by default. Untick any your office stays open for,
+    pick a year, and press <em>Add them</em>. One that lands on a weekend
+    moves back to the Friday or on to the Monday. Pressing it twice is safe: a
+    date can only appear on the list once, and anything already there is left
+    alone.
+</p>
+
+<p style="margin:0 0 12px;">
+    <strong>It cannot do the rest, and that is not an oversight.</strong> Many
+    employers bank a holiday or two into late December and pick the date
+    afresh each year; breaks, administrative leave and days tied to an
+    election move as well, and not always by the same rule from one year to
+    the next. Add those by hand below, typically once a year when the new
+    calendar is published.
+</p>
+
+<p style="margin:0 0 12px; color:#555;">
+    Deleting a holiday puts the day back immediately, desks and all. Only
+    weekdays are ever shown, so a holiday that falls on a Saturday or Sunday
+    makes no visible difference; it is harmless to add, and does nothing.
+</p>

@@ -1,0 +1,44 @@
+{#
+  Desk Reservations dashboard widget (1.12.0): the signed-in person's next
+  bookings, and the guests they booked, from upcoming_bookings() — the same
+  query as the "Your upcoming bookings" strip on the page.
+
+  The <link> is here because the widget arrives over AJAX, after the dashboard
+  page has registered its assets (the Knowledge Repo and Tasks widgets do the
+  same). It used to have no rel, so the browser ignored it. The module's sheet
+  is scoped to its own classes, so it is safe to load here.
+
+  The old list repeated the reader's own name on every line, and its only
+  link was a "+" and an icon with no words. Strings arrive escaped from PHP and
+  are printed |raw; the rest is autoescaped (the module's config.php).
+#}
+<link rel="stylesheet" href="{{ module_folder }}/assets/css/styles.css" type="text/css">
+<div class="widget es_dr_widget dw-body">
+    <header class="dw-head">
+        <h2 class="dw-title">
+            {% if url %}<a href="{{ url|e('html_attr') }}">{% endif %}<span class="dw-icon" aria-hidden="true"><i class="fa fa-chair-office"></i></span>Desk Reservations{% if url %}</a>{% endif %}
+        </h2>
+        {% if url %}<div class="dw-actions"><a href="{{ url|e('html_attr') }}" class="dw-action es_dr_widget_book"><i class="fa-solid fa-plus" aria-hidden="true"></i> Book a desk</a></div>{% endif %}
+    </header>
+
+    <div class="content">
+        {% if rows %}
+            <h3 class="es_dr_widget_sub">Coming up</h3>
+            <ul class="es_dr_widget_list">
+                {% for b in rows %}
+                    <li{% if b.today %} class="es_dr_widget_today"{% endif %}>
+                        <span class="es_dr_widget_when"><span aria-hidden="true">{{ b.short }}</span><span class="es_dr_sr">{{ b.long }}</span>{% if b.today %} <span class="es_dr_badge">Today</span>{% endif %}</span>
+                        {% if b.kind == 'offsite' %}
+                            <span class="es_dr_widget_desk">Off-site: {{ b.place }}</span>
+                        {% else %}
+                            <span class="es_dr_widget_desk">{{ b.desk|raw }}{% if b.guest %} <span class="es_dr_widget_guest">for {{ b.guest|raw }} (guest)</span>{% endif %}</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            {% if more %}<p class="es_dr_widget_more">{% if url %}<a href="{{ url|e('html_attr') }}">See the rest on the booking page</a>{% else %}And more after these.{% endif %}</p>{% endif %}
+        {% else %}
+            <p class="es_dr_widget_none dw-empty">No desk or off-site day from today on.</p>
+        {% endif %}
+    </div>
+</div>

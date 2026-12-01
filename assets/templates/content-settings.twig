@@ -1,0 +1,24 @@
+{# The Settings screen (1.16.0), in the admin screens' frame: a link back to
+   the booking page, the heading, then one card per setting. Autoescaped:
+   every value here is plain text. #}
+<div class="es_dr_page es_dr_admin_page es_dr_settings">
+    <a class="es_dr_backlink" href="{{ index_href }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Desk Reservations</a>
+    <h1>Settings</h1>
+
+    <div class="es_dr_generator">
+        <form method="post" action="{{ action }}">
+            {{ csrf_field }}
+            <input type="hidden" name="useclass" value="DeskReservations">
+            <input type="hidden" name="usemethod" value="save_settings">
+            <div class="form-group">
+                <label for="es_dr_calendar_id">Google calendar for desk bookings</label>
+                <input type="text" class="form-control" id="es_dr_calendar_id" name="calendar_id" maxlength="255"
+                       value="{{ calendar_id }}"{% if calendar_hint %} placeholder="{{ calendar_hint }}"{% endif %}
+                       aria-describedby="es_dr_calendar_help">
+                <p id="es_dr_calendar_help" class="es_dr_generator_note">Each booking is copied to this Google calendar as an all-day event. Leave it blank for no calendar events.{% if calendar_hint %} This site's config file names a calendar, which is used while this field is blank.{% endif %}</p>
+                <p class="es_dr_generator_note">Find a calendar's id in Google Calendar: open the calendar's own Settings, then Integrate calendar, and copy the Calendar ID. It is checked against Google when you save it here.</p>
+            </div>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+</div>

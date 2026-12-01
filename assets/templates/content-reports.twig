@@ -1,0 +1,115 @@
+{#
+  Reports (1.15.0): the office, or one person, over a range of office days.
+  Built by DeskReservations::reports_content() from Reports.
+
+  The filters are a method="get" form, so a view is an address that can be
+  bookmarked or sent, and it carries no CSRF token. Each chart is an
+  .es_dr_chart placeholder whose data-chart holds its numbers; reports.js draws
+  it with ECharts (core's es_load), and the same numbers sit in a "Show as a
+  table" beneath it. The list is a ListView shell: the search box OUTSIDE the
+  target div, which its live search, sort and pager replace.
+
+  Autoescaped (config.php): names and places print bare. staff, search_box and
+  list_html are markup PHP built and print |raw.
+#}
+<div class="es_dr_page es_dr_admin_page es_dr_reports">
+    <a class="es_dr_backlink" href="{{ index_href }}"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Desk Reservations</a>
+
+    <div class="es_dr_rep_head">
+        <h2 class="es_dr_title">Desk Reservations Reports</h2>
+        <p class="es_dr_rep_who">{{ who }}</p>
+    </div>
+
+    <form method="get" class="es_dr_rep_filters" aria-label="Which report">
+        <label class="es_dr_rep_field">From
+            <input type="date" name="from" value="{{ f.from }}">
+        </label>
+        <label class="es_dr_rep_field">To
+            <input type="date" name="to" value="{{ f.to }}">
+        </label>
+        {% if is_admin %}
+            <div class="es_dr_rep_field es_dr_rep_person">{{ staff|raw }}</div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary es_dr_rep_show">Show</button>
+        <div class="es_dr_rep_presets" role="group" aria-label="Ranges">
+            {% for p in presets %}
+                <a class="es_dr_rep_chip{% if p.current %} es_dr_rep_chip_current{% endif %}" href="{{ p.href }}"{% if p.current %} aria-current="true"{% endif %}>{{ p.label }}</a>
+            {% endfor %}
+        </div>
+        <div class="es_dr_rep_downloads">
+            <a class="es_dr_rep_btn" href="{{ csv_href }}"><i class="fa-solid fa-file-csv" aria-hidden="true"></i> Download CSV</a>
+            <a class="es_dr_rep_btn es_dr_rep_btn_primary" href="{{ pdf_href }}"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Download PDF</a>
+        </div>
+    </form>
+
+    <p class="es_dr_rep_through">{{ f.from|date('M j, Y') }} to {{ f.to|date('M j, Y') }}, {{ through_text }}</p>
+
+    {% if note %}
+        <p class="es_dr_rep_notice" role="note">{{ note }} This is your own.</p>
+    {% endif %}
+
+    <div class="es_dr_rep_tiles">
+        {% if f.person == 0 %}
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Office days</span><span class="es_dr_rep_v">{{ report.office_days }}</span><span class="es_dr_rep_s">weekdays that are not holidays</span></div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Desks in use</span><span class="es_dr_rep_v">{{ report.avg }} of {{ report.desks }}</span><span class="es_dr_rep_s">{{ report.pct }}% on an average day</span></div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Busiest day</span>
+                {% if report.busiest %}
+                    <span class="es_dr_rep_v">{{ report.busiest.count }}</span><span class="es_dr_rep_s">desks on {{ busiest }}</span>
+                {% else %}
+                    <span class="es_dr_rep_v">—</span><span class="es_dr_rep_s">no desks booked</span>
+                {% endif %}
+            </div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">People in</span><span class="es_dr_rep_v">{{ report.people_in }}</span><span class="es_dr_rep_s">staff who booked a desk</span></div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Off-site</span><span class="es_dr_rep_v">{{ report.offsite_days }}</span><span class="es_dr_rep_s">person-days</span></div>
+        {% else %}
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Days in</span><span class="es_dr_rep_v">{{ report.days_in }}</span><span class="es_dr_rep_s">{{ report.pct }}% of {{ report.office_days }} office days</span></div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Off-site</span><span class="es_dr_rep_v">{{ report.offsite_days }}</span><span class="es_dr_rep_s">days</span></div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Usual days</span>
+                {% if report.usual %}
+                    <span class="es_dr_rep_v es_dr_rep_v_chips">{% for d in report.usual %}<span class="es_dr_rep_wd">{{ d }}</span>{% endfor %}</span><span class="es_dr_rep_s">in on at least half of them</span>
+                {% else %}
+                    <span class="es_dr_rep_v es_dr_rep_v_text">No regular days</span><span class="es_dr_rep_s">no weekday with half the days in</span>
+                {% endif %}
+            </div>
+            <div class="es_dr_rep_tile"><span class="es_dr_rep_k">Most-used desk</span>
+                {% if report.desk %}
+                    <span class="es_dr_rep_v">{{ report.desk.desk }}</span><span class="es_dr_rep_s">{{ report.desk.days }} of {{ report.days_in }} days</span>
+                {% else %}
+                    <span class="es_dr_rep_v">—</span><span class="es_dr_rep_s">no desk booked</span>
+                {% endif %}
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="es_dr_rep_grid">
+        {% for c in charts %}
+            <section class="es_dr_rep_card">
+                <h3>{{ c.title }}</h3>
+                <div class="es_dr_chart{% if c.tall is defined and c.tall %} es_dr_chart_tall{% endif %}" data-chart="{{ c.chart|json_encode }}" role="img" aria-label="{{ c.title }}"></div>
+                <details class="es_dr_rep_table">
+                    <summary>Show as a table</summary>
+                    <div class="es_dr_rep_tablewrap">
+                        <table>
+                            <thead><tr>{% for h in c.head %}<th{% if not loop.first %} class="es_dr_num"{% endif %}>{{ h }}</th>{% endfor %}</tr></thead>
+                            <tbody>
+                                {% for row in c.rows %}
+                                    <tr>{% for v in row %}<td{% if not loop.first %} class="es_dr_num"{% endif %}>{{ v }}</td>{% endfor %}</tr>
+                                {% else %}
+                                    <tr><td colspan="{{ c.head|length }}">Nothing in this range.</td></tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </details>
+            </section>
+        {% endfor %}
+    </div>
+
+    <section class="es_dr_rep_card es_list">
+        <div class="es_dr_rep_list_head">
+            <h3>{{ list_title }}</h3>
+            {{ search_box|raw }}
+        </div>
+        <div id="{{ list_target }}" class="es_list_body">{{ list_html|raw }}</div>
+    </section>
+</div>

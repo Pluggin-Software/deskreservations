@@ -1,0 +1,26 @@
+{#
+  "When will you be at the desk?" (1.14.0): add_room_reservation() answers
+  with this instead of booking when the person is off-site that day.
+  javascript.js shows it in the core modal and re-sends the booking with the
+  two times. Plain text, autoescaped.
+#}
+<div class="es_dr_offsite_panel" id="es_dr_hours_panel">
+    <h2 class="es_dr_offsite_title">Desk {{ desk }}, {{ long }}</h2>
+    <p>{{ is_me ? "You're" : name ~ ' is' }} marked off-site this day ({{ where }}). When will {{ is_me ? 'you' : 'they' }} be at the desk?</p>
+    <form id="es_dr_hours_form" class="es_dr_offsite_form" method="post" novalidate data-desk-id="{{ desk_id }}" data-date="{{ date }}">
+        {{ csrf_field }}
+        <div class="es_dr_offsite_times">
+            <label for="es_dr_hours_from">From
+                <input type="time" id="es_dr_hours_from" name="desk_from" value="{{ desk_from }}" required>
+            </label>
+            <label for="es_dr_hours_to">To
+                <input type="time" id="es_dr_hours_to" name="desk_to" value="{{ desk_to }}" required>
+            </label>
+        </div>
+        {% if error %}<p class="es_dr_message es_dr_message_error" role="alert">{{ error }}</p>{% endif %}
+        <div class="es_dr_offsite_buttons">
+            <button type="submit" class="es_dr_for_btn es_dr_offsite_save">Book the desk</button>
+            <button type="button" class="es_dr_for_btn es_dr_offsite_cancel">Cancel</button>
+        </div>
+    </form>
+</div>
