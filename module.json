@@ -1,9 +1,9 @@
 {
     "name": "DeskReservations",
     "title": "Desk Reservations",
-    "description": "Hot-desk booking on a floor plan: pick a desk on the week grid, mark an off-site day, and see who else is in, with holidays and usage reports.",
+    "description": "Replaced by Spaces, which books desks and rooms. Install Spaces and use its Bring in desks and rooms screen.",
     "author": "Kevin Bruce",
-    "version": "1.16.1",
+    "version": "1.16.2",
     "core": "2.99.10",
     "requires": []
 }
