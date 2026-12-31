@@ -4,9 +4,10 @@ declare(strict_types=0);
 
 $config = [
     "module_machine_name"=>"mdsg_desk_reservations",
-    "version_number"=> '1.16.2',
+    "version_number"=> '1.16.3',
     // templates render with Twig autoescape on (Templater::declares_autoescape())
     'autoescape' => true,
+    'requires' => ['Google'],
     "module_name"=> "Desk Reservations",
     "author"=> "Kevin Bruce",
     // install_tables() iterates THIS list, not the contents of assets/install/,

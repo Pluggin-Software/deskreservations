@@ -5,7 +5,7 @@ namespace estuaries_modules\DeskReservations\Tests;
 
 use estuaries\Core;
 use estuaries\CoreUploads;
-use estuaries\GoogleAPI;
+use estuaries_modules\Google\GoogleAPI;
 use estuaries\Settings;
 use estuaries\User;
 use estuaries\UsersExternal;

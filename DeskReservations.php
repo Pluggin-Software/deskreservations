@@ -16,7 +16,7 @@ use estuaries\Core;
 use estuaries\DB;
 use estuaries\Export;
 use estuaries\Forms;
-use estuaries\GoogleAPI;
+use estuaries_modules\Google\GoogleAPI;
 use estuaries\Mailer;
 use estuaries\Modules;
 use estuaries\ModulesInterface;

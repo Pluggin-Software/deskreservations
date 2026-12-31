@@ -169,6 +169,6 @@ final class OffSiteTest extends TestCase
         $config = null;
         include dirname(__DIR__) . '/config.php';
         self::assertContains('DeskReservations_offsite', $config['db_tables']);
-        self::assertSame('1.16.2', $config['version_number']);
+        self::assertSame('1.16.3', $config['version_number']);
     }
 }

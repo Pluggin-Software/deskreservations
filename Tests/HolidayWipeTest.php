@@ -5,7 +5,7 @@ namespace estuaries_modules\DeskReservations\Tests;
 
 use estuaries\Core;
 use estuaries\DB;
-use estuaries\GoogleAPI;
+use estuaries_modules\Google\GoogleAPI;
 use estuaries_modules\DeskReservations\DeskReservations;
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\TestCase;
